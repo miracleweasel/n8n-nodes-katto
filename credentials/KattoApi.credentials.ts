@@ -2,6 +2,7 @@ import type {
 	IAuthenticateGeneric,
 	ICredentialTestRequest,
 	ICredentialType,
+	Icon,
 	INodeProperties,
 } from 'n8n-workflow';
 
@@ -9,6 +10,8 @@ export class KattoApi implements ICredentialType {
 	name = 'kattoApi';
 
 	displayName = 'Katto API';
+
+	icon: Icon = { light: 'file:katto.svg', dark: 'file:katto.svg' };
 
 	documentationUrl = 'https://katto.tech/docs/api';
 

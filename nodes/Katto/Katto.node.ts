@@ -1,17 +1,18 @@
-import type { INodeType, INodeTypeDescription } from 'n8n-workflow';
+import { NodeConnectionTypes, type INodeType, type INodeTypeDescription } from 'n8n-workflow';
 
 export class Katto implements INodeType {
 	description: INodeTypeDescription = {
 		displayName: 'Katto',
 		name: 'katto',
-		icon: 'file:katto.svg',
+		icon: { light: 'file:katto.svg', dark: 'file:katto.svg' },
 		group: ['transform'],
 		version: 1,
+		usableAsTool: true,
 		subtitle: '={{$parameter["operation"] + ": " + $parameter["resource"]}}',
 		description: 'Turn long videos, podcasts and Twitch VODs into scored, captioned 9:16 clips',
 		defaults: { name: 'Katto' },
-		inputs: ['main'],
-		outputs: ['main'],
+		inputs: [NodeConnectionTypes.Main],
+		outputs: [NodeConnectionTypes.Main],
 		credentials: [{ name: 'kattoApi', required: true }],
 		requestDefaults: {
 			baseURL: 'https://katto.tech/api/v1',
