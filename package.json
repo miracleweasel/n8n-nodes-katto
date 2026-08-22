@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-katto",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "n8n community node for Katto: turn long videos, podcasts and Twitch VODs into scored, captioned 9:16 clips.",
   "keywords": [
     "n8n-community-node-package",

@@ -4,7 +4,7 @@ export class Katto implements INodeType {
 	description: INodeTypeDescription = {
 		displayName: 'Katto',
 		name: 'katto',
-		icon: { light: 'file:katto.svg', dark: 'file:katto.svg' },
+		icon: 'file:katto.svg',
 		group: ['transform'],
 		version: 1,
 		usableAsTool: true,
