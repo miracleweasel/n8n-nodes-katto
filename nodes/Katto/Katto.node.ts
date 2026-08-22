@@ -39,6 +39,12 @@ export class Katto implements INodeType {
 				displayOptions: { show: { resource: ['job'] } },
 				options: [
 					{
+						name: 'Cancel',
+						value: 'cancel',
+						action: 'Cancel a running job and refund the slot',
+						routing: { request: { method: 'DELETE', url: '=/jobs/{{$parameter.jobId}}' } },
+					},
+					{
 						name: 'Create',
 						value: 'create',
 						action: 'Create a clip job from a video URL',
@@ -51,28 +57,22 @@ export class Katto implements INodeType {
 						routing: { request: { method: 'GET', url: '=/jobs/{{$parameter.jobId}}' } },
 					},
 					{
-						name: 'Get Many',
-						value: 'getAll',
-						action: 'List your jobs, newest first',
-						routing: { request: { method: 'GET', url: '/jobs' } },
-					},
-					{
 						name: 'Get Clips',
 						value: 'getClips',
 						action: 'Get the finished clips of a job',
 						routing: { request: { method: 'GET', url: '=/jobs/{{$parameter.jobId}}/clips' } },
 					},
 					{
+						name: 'Get Many',
+						value: 'getAll',
+						action: 'List your jobs newest first',
+						routing: { request: { method: 'GET', url: '/jobs' } },
+					},
+					{
 						name: 'Get Transcript',
 						value: 'getTranscript',
 						action: 'Get the timestamped transcript of a job',
 						routing: { request: { method: 'GET', url: '=/jobs/{{$parameter.jobId}}/transcript' } },
-					},
-					{
-						name: 'Cancel',
-						value: 'cancel',
-						action: 'Cancel a running job and refund the slot',
-						routing: { request: { method: 'DELETE', url: '=/jobs/{{$parameter.jobId}}' } },
 					},
 				],
 				default: 'create',
@@ -137,7 +137,7 @@ export class Katto implements INodeType {
 					{
 						name: 'Get Account',
 						value: 'getMe',
-						action: 'Get the account, key scopes and quota',
+						action: 'Get the account key scopes and quota',
 						routing: { request: { method: 'GET', url: '/me' } },
 					},
 				],

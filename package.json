@@ -15,7 +15,11 @@
   ],
   "license": "MIT",
   "homepage": "https://katto.tech",
-  "author": "Katto (https://katto.tech)",
+  "author": {
+    "name": "Katto",
+    "email": "support@katto.tech",
+    "url": "https://katto.tech"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/miracleweasel/n8n-nodes-katto.git"
