@@ -1,0 +1,61 @@
+{
+  "name": "n8n-nodes-katto",
+  "version": "0.1.0",
+  "description": "n8n community node for Katto: turn long videos, podcasts and Twitch VODs into scored, captioned 9:16 clips.",
+  "keywords": [
+    "n8n-community-node-package",
+    "n8n",
+    "katto",
+    "video",
+    "ai-video-clipper",
+    "video-to-shorts",
+    "clips",
+    "shorts",
+    "captions"
+  ],
+  "license": "MIT",
+  "homepage": "https://katto.tech",
+  "author": "Katto (https://katto.tech)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/miracleweasel/n8n-nodes-katto.git"
+  },
+  "bugs": {
+    "url": "https://katto.tech/contact"
+  },
+  "engines": {
+    "node": ">=18.10"
+  },
+  "main": "index.js",
+  "scripts": {
+    "build": "tsc && gulp build:icons",
+    "dev": "tsc --watch",
+    "format": "prettier nodes credentials --write",
+    "lint": "eslint nodes credentials package.json",
+    "lintfix": "eslint nodes credentials package.json --fix",
+    "prepublishOnly": "npm run build && npm run lint"
+  },
+  "files": [
+    "dist"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": [
+      "dist/credentials/KattoApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/Katto/Katto.node.js"
+    ]
+  },
+  "devDependencies": {
+    "@typescript-eslint/parser": "^7.18.0",
+    "eslint": "^8.57.0",
+    "eslint-plugin-n8n-nodes-base": "^1.16.3",
+    "gulp": "^5.0.0",
+    "prettier": "^3.3.0",
+    "typescript": "^5.5.0"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  }
+}
