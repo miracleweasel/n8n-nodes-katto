@@ -87,7 +87,7 @@ export class Katto implements INodeType {
 				required: true,
 				default: '',
 				placeholder: 'https://www.youtube.com/watch?v=...',
-				description: 'YouTube, Twitch, Vimeo, Rumble, Zoom or Dailymotion URL to clip',
+				description: 'Video link to clip (YouTube, Twitch, Kick, Vimeo, Zoom, Google Drive, Dropbox, Loom, LinkedIn, Facebook, Rumble, Dailymotion, Medal.tv) or a direct video file link',
 				displayOptions: { show: { resource: ['job'], operation: ['create'] } },
 				routing: { request: { body: { url: '={{$value}}' } } },
 			},

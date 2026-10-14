@@ -5,7 +5,7 @@ n8n community node for [Katto](https://katto.tech): turn long videos, podcasts a
 ## Operations
 
 **Job**
-- Create: submit a video URL (YouTube, Twitch, Vimeo, Rumble, Zoom, Dailymotion), optional signed webhook callback.
+- Create: submit a video URL (YouTube, Twitch, Kick, Vimeo, Zoom, Google Drive, Dropbox, Loom, LinkedIn, Facebook, Rumble, Dailymotion, Medal.tv, or a direct video file link), optional signed webhook callback.
 - Get: poll a job and its status.
 - Get Many: list your jobs, newest first.
 - Get Clips: the finished clips (MP4 + SRT + title + virality score).
