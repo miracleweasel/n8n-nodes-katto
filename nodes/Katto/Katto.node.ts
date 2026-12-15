@@ -4,7 +4,7 @@ export class Katto implements INodeType {
 	description: INodeTypeDescription = {
 		displayName: 'Katto',
 		name: 'katto',
-		icon: 'file:katto.svg',
+		icon: { light: 'file:katto.svg', dark: 'file:katto.dark.svg' },
 		group: ['transform'],
 		version: 1,
 		usableAsTool: true,
@@ -66,7 +66,7 @@ export class Katto implements INodeType {
 					{
 						name: 'Get Many',
 						value: 'getAll',
-						action: 'List your jobs newest first',
+						action: 'Get many jobs',
 						routing: { request: { method: 'GET', url: '/jobs' } },
 					},
 					{
@@ -92,18 +92,27 @@ export class Katto implements INodeType {
 				routing: { request: { body: { url: '={{$value}}' } } },
 			},
 			{
-				displayName: 'Webhook URL',
-				name: 'webhookUrl',
-				type: 'string',
-				default: '',
-				description:
-					'Optional. A signed (HMAC-SHA256) completion callback is delivered here instead of polling.',
+				displayName: 'Additional Fields',
+				name: 'additionalFields',
+				type: 'collection',
+				placeholder: 'Add Field',
+				default: {},
 				displayOptions: { show: { resource: ['job'], operation: ['create'] } },
-				routing: {
-					request: {
-						body: { webhook_url: '={{$value || undefined}}' },
+				options: [
+					{
+						displayName: 'Webhook URL',
+						name: 'webhookUrl',
+						type: 'string',
+						default: '',
+						description:
+							'A signed (HMAC-SHA256) completion callback is delivered here instead of polling',
+						routing: {
+							request: {
+								body: { webhook_url: '={{$value || undefined}}' },
+							},
+						},
 					},
-				},
+				],
 			},
 
 			// Job ID (get / getClips / getTranscript / cancel)
@@ -136,9 +145,9 @@ export class Katto implements INodeType {
 						routing: { request: { method: 'GET', url: '/usage' } },
 					},
 					{
-						name: 'Get Account',
+						name: 'Get',
 						value: 'getMe',
-						action: 'Get the account key scopes and quota',
+						action: 'Get the account',
 						routing: { request: { method: 'GET', url: '/me' } },
 					},
 				],

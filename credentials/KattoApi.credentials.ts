@@ -11,7 +11,7 @@ export class KattoApi implements ICredentialType {
 
 	displayName = 'Katto API';
 
-	icon: Icon = 'file:katto.svg';
+	icon: Icon = { light: 'file:katto.svg', dark: 'file:katto.dark.svg' };
 
 	documentationUrl = 'https://katto.tech/docs/api';
 
